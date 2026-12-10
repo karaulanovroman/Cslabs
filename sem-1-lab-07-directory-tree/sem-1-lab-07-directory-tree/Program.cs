@@ -13,7 +13,7 @@ internal class Program
     // File content
     private static string[] _lines = null!;
 
-    private static string[] Purification(string[] _lines)
+    private static string[] Arr_Preparator(string[] _lines)
     {
         var result = new List<string>();
         for (int i = 0; i<_lines.Length;i++)
@@ -25,9 +25,9 @@ internal class Program
         }
         return result.ToArray();
     } 
-    private static void TreeStick(int ex,string line)
+    private static void TreeStick(int are_end,string line)
     {
-        if (ex == 1)
+        if (are_end == 1)
         {
             var name = line.Substring(6);
 
@@ -38,7 +38,7 @@ internal class Program
             _lineIndex++;
 
             PrintTree();
-        } else if (ex == 0)
+        } else if (are_end == 0)
         {
             var name = line.Substring(6);
 
@@ -95,7 +95,7 @@ internal class Program
     }
     private static void Main()
     {
-        _lines = Purification(File.ReadAllLines("tree.txt"));
+        _lines = Arr_Preparator(File.ReadAllLines("tree.txt"));
 
         Console.WriteLine(_lines[0]);
 
